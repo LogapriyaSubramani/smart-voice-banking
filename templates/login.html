@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Login | Smart Voice Banking{% endblock %}
+{% block voicepage %}login{% endblock %}
+{% block content %}
+<section class="auth-wrap"><div class="auth-aside"><div class="eyebrow">WELCOME BACK</div><h1>Your voice.<br>Your banking.</h1><p>Sign in to access your secure educational demo account.</p><div class="auth-art">◉<span>•••</span></div></div>
+<form class="form-card" method="post" data-voice-autofill data-voice-quick><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><h2>Sign in</h2><p class="muted">Enter your account details to continue.</p>
+<label>Email address<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
+<label>Password<input type="password" name="password" required autocomplete="current-password" placeholder="Your password"></label>
+<button class="btn btn-primary full" type="submit">Sign in securely →</button><p class="form-foot">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+</form></section>
+{% endblock %}

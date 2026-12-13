@@ -1,0 +1,8 @@
+Flask>=3.0,<4.0
+reportlab>=4.0,<5.0
+# Face verification: prebuilt wheels, NO C++ compiler / CMake needed on Windows
+dlib-bin>=19.24
+face_recognition_models>=0.3.0
+Pillow>=10.0
+numpy>=1.24
+setuptools<81

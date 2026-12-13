@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Enter PIN | Smart Voice Banking{% endblock %}
+{% block voicepage %}{{ 'authorize' if mode == 'payment' else 'statement' }}{% endblock %}
+{% block content %}
+<section class="auth-wrap"><div class="auth-aside"><div class="eyebrow">SECURITY CHECKPOINT</div><h1>Enter your<br>PIN.</h1><p>{% if mode == 'payment' %}Review the payment. Nothing is processed until your PIN is verified.{% else %}Your statement shows your balance, so we ask for your PIN first.{% endif %}</p><div class="auth-art">🔐<span>PIN</span></div></div>
+<form class="form-card" method="post" data-pinpad data-voice-nolisten{% if mode != 'payment' %} data-statement{% endif %}
+  {% if mode == 'payment' %}data-voice-summary="Approve payment of {{ '{:,.2f}'.format(pending.amount) }} rupees. {{ pending.kind|title }}. {{ pending.label }}.{% if face_done %} Face verified.{% endif %} The PIN is checked automatically after the sixth digit."{% else %}data-voice-summary="Statement download. The PDF downloads after the sixth digit of your PIN."{% endif %}><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% if mode == 'payment' %}<h2>Approve payment</h2><p class="muted">Service: <strong>{{ pending.kind|title }}</strong></p><div class="review-amount">₹{{ "{:,.2f}".format(pending.amount) }}</div><p>{{ pending.label }}</p>{% if face_done %}<p class="pill pill-ok" style="width:fit-content">✓ Face verified</p>{% endif %}
+{% else %}<h2>Download statement</h2><p class="muted">Enter your {{ Config.PIN_LENGTH }}-digit PIN to continue.</p>{% endif %}
+{% if pin_locked %}<p class="flash danger">Your PIN is locked for security. Reset it from the Security page using your password.</p>{% endif %}
+<div class="pin-dots" data-pin-dots aria-hidden="true">{% for _ in range(Config.PIN_LENGTH) %}<i></i>{% endfor %}</div>
+<label class="sr-only" for="pinInput">PIN</label><input id="pinInput" class="pin-input" type="password" name="pin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" autofocus placeholder="Enter {{ Config.PIN_LENGTH }}-digit PIN">
+<div class="pin-keys" data-pin-keys></div>
+<button class="btn btn-primary full" type="submit">{% if mode == 'payment' %}Approve &amp; pay →{% else %}Verify &amp; download →{% endif %}</button>
+<a class="form-foot" href="{{ url_for('dashboard') if mode != 'payment' else url_for('services') }}">Cancel</a>
+<p class="muted">3 wrong PINs lock it for {{ Config.PIN_LOCK_SECONDS // 60 }} minutes. Never speak or share your PIN.</p></form></section>
+{% endblock %}

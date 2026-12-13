@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Create PIN | Smart Voice Banking{% endblock %}
+{% block voicepage %}pinsetup{% endblock %}
+{% block content %}
+<section class="auth-wrap"><div class="auth-aside"><div class="eyebrow">ONE-TIME SETUP</div><h1>Create your<br>banking PIN.</h1><p>Like UPI PIN in GPay: needed to see your balance and approve every payment.</p><div class="auth-art">🔑<span>PIN</span></div></div>
+<form class="form-card" method="post" data-voice-autofill><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><h2>Set your PIN</h2><p class="muted">Choose {{ Config.PIN_LENGTH }} digits that are hard to guess (no 123456 or 111111).</p>
+<label>Account password<input type="password" name="password" required autocomplete="current-password"></label>
+<label>New {{ Config.PIN_LENGTH }}-digit PIN<input type="password" name="pin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" placeholder="••••••"></label>
+<label>Confirm PIN<input type="password" name="pin_confirm" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" placeholder="••••••"></label>
+<button class="btn btn-primary full" type="submit">Save PIN →</button></form></section>
+{% endblock %}

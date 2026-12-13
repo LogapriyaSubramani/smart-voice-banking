@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "_macros.html" import balance %}
+{% block title %}Demo Payments | Smart Voice Banking{% endblock %}
+{% block voicepage %}payments{% endblock %}
+{% block content %}
+<section class="page-heading"><div><div class="eyebrow">DEMO OPERATIONS</div><h1>Deposits & withdrawals</h1><p>All amounts here are simulated and have no real monetary value.</p></div><div class="balance-chip"><small>Demo balance</small>{{ balance() }}</div></section>
+<section class="payment-grid">
+<form method="post" class="panel stack-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="payment-icon">＋</div><h2>Demo deposit</h2><p class="muted">Add a test amount to your simulated account.</p><input type="hidden" name="action" value="deposit"><label>Amount (₹)<input type="number" name="amount" required min="1" max="{{ max_tx|int }}" step="0.01" placeholder="1000"></label><label>Mobile number<input type="tel" name="mobile" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric" placeholder="10-digit number"></label><label>Description<input name="description" maxlength="100" placeholder="Demo deposit"></label><button class="btn btn-primary full" type="submit" data-confirm="Add this simulated deposit?">Deposit demo funds</button></form>
+<form method="post" class="panel stack-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="payment-icon withdraw">−</div><h2>Demo withdrawal</h2><p class="muted">Withdraw from your simulated account balance.</p><input type="hidden" name="action" value="withdraw"><label>Amount (₹)<input type="number" name="amount" required min="1" max="{{ max_tx|int }}" step="0.01" placeholder="500"></label><label>Mobile number<input type="tel" name="mobile" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric" placeholder="10-digit number"></label><label>Description<input name="description" maxlength="100" placeholder="Demo withdrawal"></label><button class="btn btn-dark full" type="submit" data-confirm="Withdraw this simulated amount?">Withdraw demo funds</button></form>
+</section>
+<div class="notice-card">⚠️ <div><strong>Fraud alert demonstration</strong><p>Transactions of ₹20,000 or more are marked for review by a simple rule-based demo detector. This is not a real fraud prediction system.</p></div></div>
+{% endblock %}

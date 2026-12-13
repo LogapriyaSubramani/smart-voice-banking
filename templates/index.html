@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Smart Voice Banking | Home{% endblock %}
+{% block voicepage %}home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">AI-POWERED FINTECH DEMO</div>
+    <h1>Banking that listens.<br><span class="gradient-text">Security that matters.</span></h1>
+    <p>Explore a voice-first banking experience with a smart assistant, demo transfers, transaction insights, and downloadable statements.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="{{ url_for('register') }}">Get started <span>→</span></a><a class="btn btn-ghost" href="{{ url_for('login') }}">Sign in</a></div>
+    <div class="trust-row"><span>✓ Voice commands</span><span>✓ Demo transactions</span><span>✓ Audit-ready activity</span></div>
+  </div>
+  <div class="hero-visual">
+    <div class="orb orb-one"></div><div class="orb orb-two"></div>
+    <div class="mock-card">
+      <div class="mock-top"><span class="mini-mark">SV</span><span class="status-dot">● Secure demo</span></div>
+      <div class="mock-label">AVAILABLE BALANCE</div><div class="mock-balance">₹10,000.00</div>
+      <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="mock-bottom"><span>Voice assistant ready</span><span>•••• 2048</span></div>
+    </div>
+    <div class="float-chip chip-one">✦ AI Voice Assistant</div><div class="float-chip chip-two">◉ Secure demo mode</div>
+  </div>
+</section>
+<section class="feature-grid">
+  <article class="feature-card"><span class="feature-icon">🎙</span><h3>Voice-first access</h3><p>Use natural voice commands to navigate common banking features.</p></article>
+  <article class="feature-card"><span class="feature-icon">🛡</span><h3>Security-minded</h3><p>Password hashing, sessions, transaction limits, and explainable alert rules.</p></article>
+  <article class="feature-card"><span class="feature-icon">📊</span><h3>Clear insights</h3><p>Review recent activity, transaction status, and PDF statements.</p></article>
+</section>
+{% endblock %}

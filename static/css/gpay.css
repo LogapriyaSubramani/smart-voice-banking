@@ -1,0 +1,113 @@
+/* GPay / PhonePe-inspired look for Smart Voice Banking.
+   Loaded after style.css: it re-colours the existing components (purple brand, white cards, pill buttons)
+   and adds the new "Pay" tiles, transaction rows, mobile bottom navigation and compact Lakshmi bar. */
+:root{--navy:#5f259f;--navy2:#7a3bc0;--ink:#1f2433;--muted:#667085;--gold:#ffc83d;--gold2:#ffe29a;--bg:#f3f4f9;--line:#e9e7f2;
+  --green:#0b8f4d;--red:#d93025;--shadow:0 6px 24px rgba(95,37,159,.10)}
+body{font-family:'Google Sans','DM Sans',Roboto,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+
+/* ---- top bar */
+.topbar{height:64px;background:var(--navy);box-shadow:0 2px 14px rgba(95,37,159,.25)}
+.brand{font-size:19px}.brand-mark{background:#fff!important;color:var(--navy)!important;border:0!important;border-radius:50%!important;font-weight:800}
+.nav-links{color:#efe6fb}.nav-links a:hover{color:#fff}
+.nav-cta{background:#fff;color:var(--navy)!important;border-radius:999px;padding:10px 16px}
+.nav-logout{border:1px solid rgba(255,255,255,.35);border-radius:999px}
+.container{margin-top:20px}
+.demo-banner{background:#f6efff;color:#5b3a86;border:1px solid #e6d6fa;border-radius:12px}
+
+/* ---- buttons, forms, cards */
+.btn{border-radius:999px;padding:13px 22px;font-size:14px}
+.btn-primary{background:var(--navy);box-shadow:0 8px 20px rgba(95,37,159,.28)}
+.btn-primary:hover{background:var(--navy2)}
+.btn-dark{background:#2a1b45}
+.btn-ghost{border:1.5px solid var(--navy);color:var(--navy);background:#fff}
+.hero .btn-ghost{background:transparent}
+.panel,.stat-card,.feature-card,.form-card{border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
+input,select,textarea{border-radius:14px!important}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:1px;border-color:var(--navy)}
+.eyebrow{color:var(--navy);letter-spacing:.14em}
+.page-heading h1{color:var(--ink)}.page-heading h1 span{color:var(--gold)}
+.panel-heading>a,.quick-links a{color:var(--navy);font-weight:700}
+.pill{border-radius:999px}.pill-ok{background:#e4f6ec;color:var(--green)}
+.flash{border-radius:14px}
+
+/* ---- home: balance card + Pay tiles */
+.pay-home{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-bottom:20px}
+.balance-hero{background:linear-gradient(135deg,#5f259f 0%,#7a3bc0 55%,#9a5bd8 100%);color:#fff;border-radius:24px;padding:26px;
+  box-shadow:0 14px 34px rgba(95,37,159,.35);display:flex;flex-direction:column;gap:6px;min-height:190px}
+.balance-hero .bh-top{display:flex;align-items:center;justify-content:space-between;font-size:14px;opacity:.92}
+.balance-hero .bh-avatar{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:800}
+.balance-hero .stat-value{font-size:34px;margin:14px 0 4px;color:#fff}
+.balance-hero .balance-secure{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.balance-hero .balance-btn{background:#fff;color:var(--navy);border:0;font-weight:800;padding:9px 16px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.balance-hero .stat-foot{margin-top:auto;font-size:12px;color:#f3e8ff!important;opacity:1}
+.pay-actions h2{margin:0 0 14px;font-size:17px}
+.pay-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px}
+.pay-tile{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:12.5px;font-weight:600;color:var(--ink);border-radius:16px;padding:6px 2px}
+.pay-tile:hover .pay-ic,.pay-tile:focus-visible .pay-ic{transform:scale(1.08)}
+.pay-ic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:700;transition:transform .15s}
+.c-blue{background:#e8f0fe;color:#1a73e8}.c-red{background:#fce8e6;color:#d93025}.c-yellow{background:#fef7e0;color:#c77700}
+.c-green{background:#e6f4ea;color:#188038}.c-purple{background:#f3e8fd;color:#8430ce}.c-teal{background:#e0f7f5;color:#0b8a82}
+.c-pink{background:#fde7f1;color:#c2185b}.c-grey{background:#eceff4;color:#3c4257}
+
+/* ---- transaction rows (a real <table> underneath, so screen readers keep the headings) */
+.table-wrap table{border-collapse:separate;border-spacing:0;white-space:normal;font-size:13px}
+.table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.table-wrap tbody tr:hover{background:#faf7ff}
+.table-wrap td{padding:13px 8px;border-bottom:1px solid var(--line);color:var(--ink);vertical-align:middle}
+.tx-cell{display:flex;align-items:center;gap:12px;min-width:150px}
+.tx-avatar{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px}
+.tx-in .tx-avatar,.tx-avatar.tx-in{background:#e4f6ec;color:var(--green)}
+.tx-out .tx-avatar,.tx-avatar.tx-out{background:#f3e8fd;color:var(--navy)}
+.tx-cell strong{display:block;font-size:14px}.tx-cell small{display:block;color:var(--muted);font-size:12px;white-space:normal}
+td.tx-amount{font-weight:800;font-size:15px;text-align:right;white-space:nowrap}
+td.tx-amount.tx-in{color:var(--green)}td.tx-amount.tx-out{color:var(--ink)}
+td.tx-amount.tx-in::before{content:'+'}td.tx-amount.tx-out::before{content:'\2212'}
+@media(max-width:620px){.table-wrap{overflow:visible}.table-wrap td:nth-child(2){display:none}.table-wrap td{padding:12px 4px}
+  .tx-cell{min-width:0;gap:10px}.tx-avatar{width:36px;height:36px;font-size:16px}.tx-cell small{font-size:11px}
+  td.tx-amount{font-size:14px}.pill{font-size:8px;padding:4px 6px}}
+
+/* ---- services: tile links jump to (and highlight) the matching card */
+.service-grid .panel{scroll-margin-top:84px}
+.service-grid .panel:target{outline:3px solid var(--navy);outline-offset:3px}
+.payment-icon{background:#f3e8fd!important;color:var(--navy)!important;border-radius:50%!important}
+
+/* ---- landing hero */
+.hero{background:linear-gradient(125deg,#fff 0%,#f5eefc 100%);border-color:var(--line);border-radius:28px}
+.mock-card{background:linear-gradient(135deg,#5f259f,#8a4bd0);box-shadow:0 25px 55px rgba(95,37,159,.35)}
+.gradient-text{background:linear-gradient(90deg,#5f259f,#c2185b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.feature-icon{background:#f3e8fd!important;border-radius:50%!important}
+
+/* ---- Lakshmi bar: compact, centred, GPay-style pill */
+.voice-bar{left:50%;right:auto;transform:translateX(-50%);width:min(760px,calc(100% - 24px));bottom:14px;border-radius:999px;padding:8px 10px 8px 12px;
+  background:#2a1050;gap:6px;box-shadow:0 12px 34px rgba(42,16,80,.45)}
+.svb-talk{background:var(--gold);color:#2a1050;border-radius:999px}
+.svb-btn{background:#43206f;border-radius:999px;min-height:42px;padding:9px 14px}
+.svb-talk.listening{background:var(--green);color:#fff}
+.svb-caption{flex:1 1 160px;font-size:.85rem;max-height:2.6em}
+.svb-settings{position:relative}
+.svb-settings summary{list-style:none;cursor:pointer;min-height:42px;min-width:42px;display:grid;place-items:center;border-radius:50%;background:#43206f;font-size:18px}
+.svb-settings summary::-webkit-details-marker{display:none}
+.svb-settings[open] .svb-menu{display:grid}
+.svb-menu{display:none;position:absolute;bottom:52px;right:0;width:290px;gap:10px;background:#2a1050;border-radius:18px;padding:14px;box-shadow:0 12px 34px rgba(42,16,80,.5)}
+body{padding-bottom:96px}
+
+/* ---- mobile bottom navigation (like GPay / PhonePe) */
+.bottom-nav{display:none}
+@media(max-width:620px){
+  .bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:8900;background:#fff;
+    border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(95,37,159,.10)}
+  .bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--muted);padding:6px 2px;border-radius:12px}
+  .bottom-nav a span[aria-hidden]{font-size:20px;line-height:1}
+  .bottom-nav a.on{color:var(--navy)}
+  .bottom-nav a.on span[aria-hidden]{background:#f3e8fd;border-radius:999px;padding:3px 16px}
+  .voice-bar{bottom:76px;border-radius:24px;width:calc(100% - 16px)}
+  .voice-bar{flex-wrap:wrap;padding:8px 10px;gap:6px}
+  .svb-btn{flex:0 0 auto!important;padding:9px 14px}.svb-talk{flex:1 1 auto!important;white-space:nowrap}
+  .svb-lbl,.svb-btn kbd{display:none}
+  .svb-caption{flex:1 1 100%;order:5;font-size:.78rem;max-height:2.4em;padding:0 6px}
+  .svb-menu{right:auto;left:0;width:min(290px,calc(100vw - 40px))}
+  body{padding-bottom:190px}
+  .pay-home{grid-template-columns:1fr}
+  .balance-hero{min-height:170px}
+}
+@media(max-width:900px){.pay-home{grid-template-columns:1fr}}

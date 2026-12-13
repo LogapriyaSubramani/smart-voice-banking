@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Transactions | Smart Voice Banking{% endblock %}
+{% block voicepage %}transactions{% endblock %}
+{% block content %}
+<section class="page-heading"><div><div class="eyebrow">ACCOUNT ACTIVITY</div><h1>Transactions</h1><p>Review the history of your simulated account.</p></div><a class="btn btn-ghost" href="{{ url_for('statement_pdf') }}">↓ Download PDF</a></section>
+<section class="panel"><div class="table-wrap"><table id="transactionsTable" data-voice-tx><thead><tr><th>Type</th><th>Description</th><th>Date</th><th>Amount</th><th>Status</th><th>Alert note</th></tr></thead><tbody>{% for tx in transactions %}{% set cr = tx.type in ('DEPOSIT', 'TRANSFER_IN', 'IMPS_IN') %}<tr><td><span class="tx-cell"><span class="tx-avatar {{ 'tx-in' if cr else 'tx-out' }}" aria-hidden="true">{{ '↓' if cr else '↑' }}</span><strong>{{ tx.type }}</strong></span></td><td>{{ tx.description }}</td><td>{{ tx.created_at[:16] }}</td><td class="tx-amount {{ 'tx-in' if cr else 'tx-out' }}">₹{{ "{:,.2f}".format(tx.amount) }}</td><td><span class="pill {{ 'pill-warn' if tx.status == 'FLAGGED' else 'pill-ok' }}">{{ tx.status }}</span></td><td>{{ tx.note or '—' }}</td></tr>{% else %}<tr><td colspan="6" class="empty-state">No transactions to display.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

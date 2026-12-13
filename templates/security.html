@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Security | Smart Voice Banking{% endblock %}
+{% block voicepage %}security{% endblock %}
+{% block content %}
+<section class="page-heading"><div><div class="eyebrow">SECURITY CENTRE</div><h1>PIN &amp; security</h1><p>Your protection settings at a glance.</p></div></section>
+<section class="stats-grid">
+<article class="stat-card"><div class="stat-top"><span>Banking PIN</span><span class="stat-icon green">🔑</span></div><div class="stat-value">{{ 'Locked' if pin_locked else 'Active' }}</div><div class="stat-foot">Needed for balance, payments &amp; statements</div></article>
+<article class="stat-card"><div class="stat-top"><span>Face verification</span><span class="stat-icon">🙂</span></div><div class="stat-value">{{ 'On' if face_enrolled else 'Off' }}</div><div class="stat-foot">{% if face_enrolled %}Required at login and ₹{{ "{:,.0f}".format(Config.FACE_TX_THRESHOLD) }}+ payments{% else %}<a href="{{ url_for('face_verification') }}"><u>Turn on →</u></a>{% endif %}</div></article>
+<article class="stat-card"><div class="stat-top"><span>Daily limit</span><span class="stat-icon">₹</span></div><div class="stat-value">₹{{ "{:,.0f}".format(used_today) }} / {{ "{:,.0f}".format(Config.DAILY_DEBIT_LIMIT) }}</div><div class="stat-foot">Debits used today (resets 00:00 UTC)</div></article>
+</section>
+<section class="content-grid">
+<article class="panel"><h2>Change PIN</h2><form method="post" action="{{ url_for('change_pin') }}" class="stack-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Current PIN<input type="password" name="pin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off"></label>
+<label>New PIN<input type="password" name="new_pin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off"></label>
+<label>Confirm new PIN<input type="password" name="new_pin_confirm" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off"></label>
+<button class="btn btn-primary full" type="submit">Change PIN</button></form>
+<h2 style="margin-top:24px">Forgot PIN?</h2><form method="post" action="{{ url_for('reset_pin') }}" class="stack-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Account password<input type="password" name="password" required autocomplete="current-password"></label>
+<label>New PIN<input type="password" name="new_pin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off"></label>
+<label>Confirm new PIN<input type="password" name="new_pin_confirm" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off"></label>
+<button class="btn btn-ghost full" type="submit">Reset PIN with password</button></form></article>
+<article class="panel"><h2>Change password</h2><form method="post" action="{{ url_for('change_password') }}" class="stack-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Current password<input type="password" name="password" required autocomplete="current-password"></label>
+<label>New password<input type="password" name="new_password" required minlength="8" autocomplete="new-password"></label>
+<label>Confirm new password<input type="password" name="new_password_confirm" required minlength="8" autocomplete="new-password"></label>
+<button class="btn btn-ghost full" type="submit">Change password</button></form>
+<h2 style="margin-top:24px">Recent security activity</h2><p class="muted">Last login: {{ user.prev_login or 'this is your first login' }}{% if user.prev_login %} UTC{% endif %}. Don’t recognise something? Change your password now.</p>
+<div class="table-wrap"><table><thead><tr><th>Time (UTC)</th><th>Event</th><th>Details</th></tr></thead><tbody>{% for e in events %}<tr><td>{{ e.created_at[:16] }}</td><td><strong>{{ e.action }}</strong></td><td>{{ e.details }}</td></tr>{% else %}<tr><td colspan="3">No activity yet.</td></tr>{% endfor %}</tbody></table></div></article>
+</section>
+{% endblock %}

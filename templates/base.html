@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}Smart Voice Banking{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/gpay.css') }}">
+  <meta name="theme-color" content="#5f259f">
+  <script defer src="{{ url_for('static', filename='js/voice_guide.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/pinpad.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/balance.js') }}"></script>
+  {% block head %}{% endblock %}
+</head>
+<body{% if session.get('user_id') %} data-auth="1" data-idle="{{ Config.IDLE_TIMEOUT_SECONDS }}"{% endif %}>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div id="svbBanner" class="svb-banner" role="status" hidden></div>
+<div id="svbLive" class="sr-only" role="status" aria-live="polite"></div>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">SV</span><span>Smart<span class="gold">Voice</span> Banking</span></a>
+  <button class="nav-toggle" aria-label="Toggle menu" data-nav-toggle>☰</button>
+  <nav class="nav-links" aria-label="Main">
+    {% if session.get('user_id') %}
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('voice') }}">Voice Assistant</a>
+      <a href="{{ url_for('transactions') }}">Transactions</a>
+      <a href="{{ url_for('payments') }}">Deposit / Withdraw</a>
+      <a href="{{ url_for('services') }}">Pay & Recharge</a>
+      <a href="{{ url_for('face_verification') }}">Face Security</a>
+      {% if session.get('role') != 'admin' %}<a href="{{ url_for('security') }}">Security</a>{% endif %}
+      {% if session.get('role') == 'admin' %}<a href="{{ url_for('admin_dashboard') }}">Admin</a>{% endif %}
+      <span class="nav-user">{{ session.get('name') }}</span>
+      <a class="nav-logout" href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Login</a><a class="nav-cta" href="{{ url_for('register') }}">Create account</a>
+    {% endif %}
+  </nav>
+</header>
+<main id="main" class="container" tabindex="-1" data-voice-page="{% block voicepage %}{% endblock %}">
+  <div class="demo-banner"><strong>DEMO ENVIRONMENT</strong> — simulated funds only; not connected to a real bank.</div>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}<section class="flash-stack">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</section>{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<div id="svbBar" class="voice-bar" role="region" aria-label="Voice guide controls" hidden>
+  <button id="svbTalk" class="svb-btn svb-talk" type="button" aria-pressed="false"><span>🎙 Talk to Lakshmi</span> <kbd>Alt+V</kbd></button>
+  <button id="svbRepeat" class="svb-btn" type="button" aria-label="Repeat">⟲ <span class="svb-lbl">Repeat</span> <kbd>Alt+R</kbd></button>
+  <details class="svb-settings"><summary aria-label="Lakshmi settings">⚙</summary>
+    <div class="svb-menu">
+      <button id="svbGuideToggle" class="svb-btn" type="button" aria-pressed="true">🔊 Lakshmi: On</button>
+      <label class="svb-check"><input type="checkbox" id="svbSR"> I use a screen reader (don’t speak aloud)</label>
+      <label class="svb-check"><input type="checkbox" id="svbVoiceSecrets"> Say PIN &amp; password aloud (use headphones)</label>
+    </div>
+  </details>
+  <span id="svbCaption" class="svb-caption" aria-live="off"></span>
+</div>
+{% if session.get('user_id') and session.get('role') != 'admin' %}{% set ep = request.endpoint %}
+<nav class="bottom-nav" aria-label="Quick navigation">
+  <a href="{{ url_for('dashboard') }}" class="{{ 'on' if ep == 'dashboard' }}"><span aria-hidden="true">⌂</span>Home</a>
+  <a href="{{ url_for('services') }}" class="{{ 'on' if ep in ('services', 'payments', 'authorize') }}"><span aria-hidden="true">↗</span>Pay</a>
+  <a href="{{ url_for('transactions') }}" class="{{ 'on' if ep == 'transactions' }}"><span aria-hidden="true">☰</span>History</a>
+  <a href="{{ url_for('voice') }}" class="{{ 'on' if ep == 'voice' }}"><span aria-hidden="true">🎙</span>Lakshmi</a>
+  <a href="{{ url_for('security') }}" class="{{ 'on' if ep in ('security', 'face_verification') }}"><span aria-hidden="true">🛡</span>Security</a>
+</nav>{% endif %}
+<footer class="footer">© {{ current_year }} Smart Voice Banking · Academic demonstration project</footer>
+</body>
+</html>

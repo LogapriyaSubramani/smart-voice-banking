@@ -1,0 +1,2 @@
+{# A balance is NEVER written into the page. It is fetched only after the PIN is entered. #}
+{% macro balance(label="Check balance") %}<span class="balance-secure"><strong class="balance-value" data-balance-value aria-live="polite">₹ ••••••</strong><button type="button" class="balance-btn" data-balance-toggle>🔒 {{ label }}</button></span>{% endmacro %}

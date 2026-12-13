@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Create account | Smart Voice Banking{% endblock %}
+{% block voicepage %}register{% endblock %}
+{% block content %}
+<section class="auth-wrap"><div class="auth-aside"><div class="eyebrow">START IN MINUTES</div><h1>A smarter way<br>to explore banking.</h1><p>Create a simulated account to try voice commands and test transactions safely.</p><div class="auth-art">✧<span>SV</span></div></div>
+<form class="form-card" method="post" data-voice-autofill><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><h2>Create account</h2><p class="muted">A demo balance of ₹10,000 is created for testing.</p>
+<label>Full name<input name="name" required maxlength="80" autocomplete="name" placeholder="Your name"></label>
+<label>Email address<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
+<label>Mobile number<input type="tel" name="mobile" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number"></label>
+<label>Password<input type="password" name="password" required minlength="8" autocomplete="new-password" placeholder="8+ characters, letters and numbers"></label>
+<label>Create 6-digit banking PIN<input type="password" name="pin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" placeholder="••••••"></label>
+<label>Confirm PIN<input type="password" name="pin_confirm" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" placeholder="••••••"></label>
+<p class="muted">This PIN is needed to see your balance and approve every payment. Never share it.</p>
+<button class="btn btn-primary full" type="submit">Create demo account →</button><p class="form-foot">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+</form></section>
+{% endblock %}

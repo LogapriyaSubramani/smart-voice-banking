@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Face Security | Smart Voice Banking{% endblock %}
+{% block head %}<script defer src="{{ url_for('static', filename='js/face.js') }}"></script>{% endblock %}
+{% block voicepage %}face-{{ mode }}{% endblock %}
+{% block content %}
+{% set headings = {'manage': ('Face security', 'Enrol your face and test the live check.'), 'login': ('Confirm it’s you', 'Hello ' ~ (who or '') ~ ', complete the live face check to finish signing in.'), 'transaction': ('Face check for payment', 'This payment is above the face-check limit. Verify to continue to your PIN.')} %}
+<section class="page-heading"><div><div class="eyebrow">BIOMETRIC SECURITY</div><h1>{{ headings[mode][0] }}</h1><p>{{ headings[mode][1] }}</p></div>{% if enrolled %}<span class="pill pill-ok">Face enrolled</span>{% else %}<span class="pill pill-warn">Not enrolled</span>{% endif %}</section>
+{% if not face_available %}
+<div class="notice-card">⚠️ <div><strong>Face engine not installed</strong><p>Run <code>pip install -r requirements.txt</code> (it installs dlib-bin and face_recognition) and restart the app.</p></div></div>
+{% else %}
+<section class="content-grid" id="faceApp" data-mode="{{ mode }}" data-enrolled="{{ 1 if enrolled else 0 }}">
+  <article class="panel face-panel">
+    <div class="camera-frame"><video id="faceVideo" autoplay muted playsinline></video><canvas id="faceCanvas" hidden></canvas><div id="cameraPlaceholder">📷<span>Camera preview appears here</span></div><div id="faceBanner" class="face-banner" hidden></div></div>
+    <div class="button-row">
+      <button id="startCamera" class="btn btn-primary" type="button">Enable camera</button>
+      {% if mode == 'manage' %}<button id="enrollBtn" class="btn btn-dark" type="button" disabled>{{ 'Re-enrol my face' if enrolled else 'Enrol my face' }}</button>{% endif %}
+      {% if enrolled or mode != 'manage' %}<button id="verifyBtn" class="btn btn-dark" type="button" disabled>{{ 'Verify my face' if mode != 'manage' else 'Test live verification' }}</button>{% endif %}
+      <button id="stopCamera" class="btn btn-ghost" type="button" disabled>Stop camera</button>
+    </div>
+    {% if mode == 'manage' %}<label class="consent"><input type="checkbox" id="consent"> I consent to storing a numeric face template (not photos) for this demo account. I can delete it any time.</label>{% endif %}
+    <p id="faceStatus" class="voice-notice" role="status" aria-live="polite">Press “Enable camera”. Use your own device and your own face only.</p>
+    {% if fallback and mode in ('login','transaction') %}
+    <form method="post" action="{{ url_for('face_fallback') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="purpose" value="{{ mode }}"><button class="btn btn-ghost" type="submit">Camera not working? Demo bypass</button></form>
+    {% endif %}
+  </article>
+  <article class="panel">
+    <h2>How it works</h2>
+    <ul class="feature-bullets"><li>A pretrained model turns your face into 128 numbers; only those numbers are stored, never photos.</li><li>Every check needs a <strong>random head-turn</strong> (left or right), so a still photo is rejected.</li><li>Required at login once you enrol, and for payments of ₹{{ '{:,.0f}'.format(face_threshold) }}+ (before the PIN step).</li><li>5 failed face checks cancel the sign-in.</li></ul>
+    <div class="notice-card">⚠️ <div><strong>Honest limits</strong><p>This is a strong academic prototype, not bank-certified biometrics. It stops photo spoofing but not video replay, masks or deepfakes. Use good lighting and only one face in view.</p></div></div>
+    {% if mode == 'manage' and enrolled %}
+    <form method="post" action="{{ url_for('face_delete') }}" class="stack-form" style="margin-top:18px"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Delete my face data (confirm password)<input type="password" name="password" required autocomplete="current-password" placeholder="Your password"></label><button class="btn btn-ghost" type="submit" data-confirm="Delete your stored face template?">Delete face data</button></form>
+    {% endif %}
+  </article>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_macros.html" import balance %}
+{% block title %}Dashboard | Smart Voice Banking{% endblock %}
+{% block voicepage %}dashboard{% endblock %}
+{% block content %}
+<section class="page-heading"><div><div class="eyebrow">YOUR OVERVIEW</div><h1>Good day, {{ session.get('name') }} <span>✦</span></h1><p>Here is your demo account at a glance.{% if prev_login %} <small class="muted">Last login: {{ prev_login }} UTC</small>{% endif %}</p></div><a class="btn btn-primary" href="{{ url_for('voice') }}">🎙 Talk to Lakshmi</a></section>
+{% if face_available and not face_enrolled %}<div class="notice-card" style="margin:0 0 18px">🙂 <div><strong>Protect your account with face verification</strong><p>Enrol your face once. You will then need a live face check at login and for payments of ₹5,000 or more. <a href="{{ url_for('face_verification') }}"><u>Enrol now →</u></a></p></div></div>
+{% endif %}
+<section class="pay-home">
+  <article class="balance-hero"><div class="bh-top"><span>Available balance</span><span class="bh-avatar" aria-hidden="true">{{ (session.get('name') or 'U')[:1]|upper }}</span></div><div class="stat-value">{{ balance() }}</div><div class="stat-foot" data-voice-skip>Demo account · A/c {{ account.account_number }} · IFSC SVBK0000001</div></article>
+  <article class="panel pay-actions"><h2>Pay</h2><div class="pay-grid">
+    <a class="pay-tile" href="{{ url_for('services') }}#svc-transfer"><span class="pay-ic c-blue" aria-hidden="true">↗</span>Send money</a>
+    <a class="pay-tile" href="{{ url_for('services') }}#svc-imps"><span class="pay-ic c-yellow" aria-hidden="true">⚡</span>IMPS</a>
+    <a class="pay-tile" href="{{ url_for('services') }}#svc-recharge"><span class="pay-ic c-green" aria-hidden="true">📱</span>Recharge</a>
+    <a class="pay-tile" href="{{ url_for('services') }}#svc-electricity"><span class="pay-ic c-red" aria-hidden="true">💡</span>Bills</a>
+    <a class="pay-tile" href="{{ url_for('services') }}#svc-qrpay"><span class="pay-ic c-teal" aria-hidden="true">▦</span>QR pay</a>
+    <a class="pay-tile" href="{{ url_for('services') }}#svc-deposit"><span class="pay-ic c-green" aria-hidden="true">＋</span>Deposit</a>
+    <a class="pay-tile" href="{{ url_for('services') }}#svc-withdraw"><span class="pay-ic c-pink" aria-hidden="true">−</span>Withdraw</a>
+    <a class="pay-tile" href="{{ url_for('voice') }}"><span class="pay-ic c-purple" aria-hidden="true">🎙</span>Lakshmi</a>
+  </div></article>
+</section>
+<section class="content-grid">
+  <article class="panel"><div class="panel-heading"><div><h2>Recent transactions</h2><p class="muted">Latest account activity</p></div><a href="{{ url_for('transactions') }}">View all →</a></div>
+  {% if transactions %}<div class="table-wrap"><table data-voice-tx><thead><tr><th>Activity</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody>{% for tx in transactions %}{% set cr = tx.type in ('DEPOSIT', 'TRANSFER_IN', 'IMPS_IN') %}<tr><td><span class="tx-cell"><span class="tx-avatar {{ 'tx-in' if cr else 'tx-out' }}" aria-hidden="true">{{ '↓' if cr else '↑' }}</span><span><strong>{{ tx.type }}</strong><small>{{ tx.description }}</small></span></span></td><td>{{ tx.created_at[:16] }}</td><td class="tx-amount {{ 'tx-in' if cr else 'tx-out' }}">₹{{ "{:,.2f}".format(tx.amount) }}</td><td><span class="pill {{ 'pill-warn' if tx.status == 'FLAGGED' else 'pill-ok' }}">{{ tx.status }}</span></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state">No transactions yet. Try a small demo deposit.</div>{% endif %}</article>
+  <article class="panel" id="transfer"><div class="panel-heading"><div><h2>Demo transfer</h2><p class="muted">Transfer to another registered demo user.</p></div><span class="feature-icon">↗</span></div>
+  <form method="post" action="{{ url_for('transfer') }}" class="stack-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Recipient email<input type="email" name="recipient" required placeholder="recipient@example.com"></label><label>Amount (₹)<input type="number" name="amount" required min="1" max="100000" step="0.01" placeholder="500"></label><label>Description<input name="description" maxlength="100" placeholder="For example, demo transfer"></label><button class="btn btn-primary full" type="submit" data-confirm="Confirm this simulated transfer?">Review and transfer →</button></form>
+  <a class="download-link" href="{{ url_for('statement_pdf') }}">↓ Download PDF statement</a></article>
+</section>
+{% endblock %}
